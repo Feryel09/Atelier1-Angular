@@ -1,0 +1,19 @@
+<div class="notifications-container" id="notifications">
+  <h2>Notifications</h2>
+
+  <button (click)="toggleNotifications()">
+    {{ showNotifications ? 'Masquer les notifications' : 'Afficher les notifications' }}
+  </button>
+
+  @if (showNotifications) {
+    @if (notifications.length > 0) {
+      <ul>
+        @for (notification of notifications; track notification.id) {
+          <li>{{ notification.message }}</li>
+        }
+      </ul>
+    } @else {
+      <p>Aucune notification disponible.</p>
+    }
+  }
+</div>

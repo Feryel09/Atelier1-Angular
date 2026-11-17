@@ -1,0 +1,33 @@
+.friends {
+  background: white;
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 850px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.friends h2 {
+  color: #3730a3;
+}
+
+.friends p {
+  color: #64748b;
+}
+
+.friends label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+.friends select {
+  width: 100%;
+  max-width: 350px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+}

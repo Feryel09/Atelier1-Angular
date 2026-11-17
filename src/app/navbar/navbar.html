@@ -1,1 +1,17 @@
-<p>navbar works!</p>
+<nav class="navbar">
+
+  <div class="navbar-brand">
+    {{ logo }}
+  </div>
+
+  <div class="navbar-links">
+
+    @for (item of menuItems; track item.id) {
+      <button type="button" (click)="navigate(item.id)">
+        {{ item.label }}
+      </button>
+    }
+
+  </div>
+
+</nav>

@@ -1,0 +1,17 @@
+<footer class="footer">
+
+  <h2>{{ platformName }}</h2>
+
+  <p>{{ description }}</p>
+
+  <div class="footer-links">
+    @for (link of links; track link) {
+      <span>{{ link }}</span>
+    }
+  </div>
+
+  <div class="copyright">
+    © {{ year }} {{ platformName }}. Tous droits réservés.
+  </div>
+
+</footer>

@@ -1,0 +1,14 @@
+.navbar-links button {
+  background: none;
+  border: none;
+  text-decoration: none;
+  color: #334155;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.navbar-links button:hover {
+  color: #5145b5;
+}

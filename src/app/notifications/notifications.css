@@ -1,0 +1,28 @@
+.notifications-container {
+  background: white;
+  padding: 25px;
+  margin: 25px auto;
+  border-radius: 12px;
+  max-width: 800px;
+}
+
+.notifications-container button {
+  background: #4338ca;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.notifications-container button:hover {
+  background: #3730a3;
+}
+
+.notifications-container li {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #eef2ff;
+  border-radius: 6px;
+}
