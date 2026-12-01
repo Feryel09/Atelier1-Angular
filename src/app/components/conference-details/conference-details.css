@@ -1,0 +1,184 @@
+
+.details-container {
+  max-width: 650px;
+  margin: 30px auto;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  font-family: Arial, sans-serif;
+}
+
+.details-header {
+  background: linear-gradient(135deg, #312e81, #4f46e5);
+  color: white;
+  padding: 25px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  font-weight: bold;
+}
+
+.details-header h2 {
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.details-header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.calendar-icon {
+  font-size: 38px;
+}
+
+.conference-content {
+  padding: 25px 30px;
+}
+
+.conference-tag {
+  display: inline-block;
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.conference-title h3 {
+  color: #1e293b;
+  font-size: 21px;
+  margin: 12px 0 22px;
+}
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.info-icon {
+  background: #f1f5f9;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.info-item p {
+  color: #334155;
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+.participants-section {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 25px;
+}
+
+.participants-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #334155;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4f46e5;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.availability {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.available {
+  color: #0f766e;
+}
+
+.full {
+  color: #dc2626;
+}
+
+.details-footer {
+  margin-top: 22px;
+  text-align: right;
+}
+
+.register-btn {
+  background: #4338ca;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.register-btn:hover:not(:disabled) {
+  background: #312e81;
+  transform: translateY(-2px);
+}
+
+.register-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .conference-content {
+    padding: 20px;
+  }
+
+  .details-header {
+    padding: 22px 20px;
+  }
+
+  .participants-header {
+    font-size: 12px;
+  }
+}

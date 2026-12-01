@@ -1,25 +1,95 @@
-<div class="conf-card">
 
-  <h2>Bonjour !</h2>
+<div class="details-container">
 
-  <h3>{{ conference().title | uppercase }}</h3>
+  <div class="details-header">
+    <div>
+      <span class="welcome-label">BIENVENUE</span>
+      <h2>Bonjour ! 👋</h2>
+      <p>Voici les détails de cette conférence.</p>
+    </div>
 
-  <p><strong>Description :</strong> {{ conference().description }}</p>
+    <div class="calendar-icon">📅</div>
+  </div>
 
-  <p><strong>Date :</strong> {{ conference().date | date:'dd/MM/yyyy' }}</p>
+  <div class="conference-content">
 
-  <p><strong>Lieu :</strong> {{ conference().place }}</p>
+    <div class="conference-title">
+      <span class="conference-tag">CONFÉRENCE</span>
+      <h3>{{ conference().title | uppercase }}</h3>
+    </div>
 
-  <p>
-    <strong>Participants :</strong>
-    {{ conference().nbParticipants }} / {{ conference().maxParticipants }}
-  </p>
+    <div class="info-grid">
 
-  <button
-    [disabled]="conference().nbParticipants >= conference().maxParticipants"
-    (click)="register()"
-  >
-    {{ conference().nbParticipants >= conference().maxParticipants ? 'Complet' : "S'inscrire" }}
-  </button>
+      <div class="info-item">
+        <span class="info-icon">📝</span>
+        <div>
+          <span class="info-label">Description</span>
+          <p>{{ conference().description }}</p>
+        </div>
+      </div>
 
+      <div class="info-item">
+        <span class="info-icon">📆</span>
+        <div>
+          <span class="info-label">Date</span>
+          <p>{{ conference().date | date:'dd/MM/yyyy' }}</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <div>
+          <span class="info-label">Lieu</span>
+          <p>{{ conference().place }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="participants-section">
+
+      <div class="participants-header">
+        <strong>Nombre de participants</strong>
+
+        <span>
+          {{ conference().nbParticipants }}
+          / {{ conference().maxParticipants }}
+        </span>
+      </div>
+
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="(conference().nbParticipants / conference().maxParticipants) * 100"
+        ></div>
+      </div>
+
+      @if (conference().nbParticipants >= conference().maxParticipants) {
+        <span class="availability full">Conférence complète</span>
+      } @else {
+        <span class="availability available">
+          {{ conference().maxParticipants - conference().nbParticipants }}
+          places disponibles
+        </span>
+      }
+
+    </div>
+
+    <div class="details-footer">
+
+      <button
+        class="register-btn"
+        [disabled]="conference().nbParticipants >= conference().maxParticipants"
+        (click)="register()"
+      >
+        @if (conference().nbParticipants >= conference().maxParticipants) {
+          Conférence complète
+        } @else {
+          S'inscrire à la conférence →
+        }
+      </button>
+
+    </div>
+
+  </div>
 </div>

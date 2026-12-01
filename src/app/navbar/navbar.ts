@@ -1,12 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ConferenceService } from '../services/conference';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
+  styleUrl: './navbar.css'
 })
 export class Navbar {
+
+  private conferenceService = inject(ConferenceService);
 
   logo: string = 'ConferenceHub';
 
@@ -18,10 +22,13 @@ export class Navbar {
     { label: 'Conférences', id: 'conferences' }
   ];
 
-  navigate(id: string) {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: 'smooth'
-    });
+  get nbConferences(): number {
+    return this.conferenceService.getConferences().length;
   }
 
+  menuOpen: boolean = false;
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
 }

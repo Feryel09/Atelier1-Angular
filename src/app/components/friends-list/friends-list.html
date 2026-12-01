@@ -1,26 +1,23 @@
-<div class="friends" id="amis">
+<section class="card" id="amis">
 
-  <h2>Mes amis</h2>
-  <p>Consultez votre liste de contacts.</p>
+  <div class="icon">#</div>
 
-  <label for="friends">Sélectionner un ami</label>
+  <div>
+    <h2>Liste des amis</h2>
 
-  <select id="friends" [(ngModel)]="selectedFriend"> 
-
-    <option value="">Choisir un ami</option>
-
-    @for (friend of friends; track friend.id) {
-      <option [value]="friend.name">
-        {{ friend.name }}
-      </option>
+    @for (elt of friendlist(); track elt.email) {
+      <input
+        type="text"
+        [(ngModel)]="elt.name"
+      />
     }
 
-  </select>
+    <ul>
+      @for (item of friendlist(); track item.email) {
+        <li>{{ item.name }}</li>
+      }
+    </ul>
 
-  @if (selectedFriend !== '') {
-    <p class="selected">
-      Ami sélectionné : <strong>{{ selectedFriend }}</strong>
-    </p>
-  }
+  </div>
 
-</div>
+</section>

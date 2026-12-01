@@ -1,54 +1,30 @@
-
-import { Component } from '@angular/core';
-import { DatePipe, UpperCasePipe, NgClass } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
 import { Conference } from '../../Model/conference';
+import { ConferenceService } from '../../services/conference';
 import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [DatePipe, UpperCasePipe, FormsModule, NgClass, ConferenceDetails],
+  imports: [DatePipe, UpperCasePipe, FormsModule, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css'
 })
 export class ConferenceList {
 
+  // Injection de dépendance avec inject()
+  private conferenceService = inject(ConferenceService);
+
   searchText: string = '';
 
-  // Conférence sélectionnée pour afficher les détails
   selectedConference: Conference | null = null;
 
-  conferences: Conference[] = [
-    {
-      id: 1,
-      title: 'Angular Workshop',
-      description: 'Découvrir Angular et ses fonctionnalités.',
-      date: new Date('2026-12-10'),
-      place: 'Tunis',
-      maxParticipants: 50,
-      nbParticipants: 35
-    },
-    {
-      id: 2,
-      title: 'Data Science Conference',
-      description: 'Les nouvelles tendances de la Data Science.',
-      date: new Date('2026-12-15'),
-      place: 'Sousse',
-      maxParticipants: 30,
-      nbParticipants: 25
-    },
-    {
-      id: 3,
-      title: 'Cloud Computing',
-      description: 'Introduction au Cloud et aux architectures modernes.',
-      date: new Date('2026-12-20'),
-      place: 'Ariana',
-      maxParticipants: 40,
-      nbParticipants: 40
-    }
-  ];
+  // Récupération des conférences depuis le service
+  conferences: Conference[] = this.conferenceService.getConferences();
 
-  // Recherche des conférences à venir
+  // Filtrer les conférences
   get filteredConferences(): Conference[] {
     const today = new Date();
 
@@ -63,14 +39,9 @@ export class ConferenceList {
     this.selectedConference = conference;
   }
 
-  // Inscription à une conférence (événement reçu du fils)
+  // Recevoir l'événement d'inscription du composant enfant
   register(conference: Conference): void {
-    if (conference.nbParticipants < conference.maxParticipants) {
-      conference.nbParticipants++;
-      alert('Inscription réussie !');
-    } else {
-      alert('Désolé, cette conférence est complète.');
-    }
+    alert('Inscription réussie à la conférence : ' + conference.title);
   }
 
 }

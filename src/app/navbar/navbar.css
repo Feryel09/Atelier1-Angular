@@ -1,14 +1,335 @@
-.navbar-links button {
-  background: none;
-  border: none;
-  text-decoration: none;
-  color: #334155;
-  font-weight: 500;
-  font-size: 15px;
-  cursor: pointer;
-  transition: color 0.3s;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* NAVBAR PRINCIPALE */
+:host {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
 }
 
-.navbar-links button:hover {
-  color: #5145b5;
+.navbar {
+  width: 100%;
+  height: 78px;
+  padding: 0 6%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eeedf5;
+  box-shadow: 0 4px 18px rgba(35, 30, 90, 0.06);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+/* CONTENEUR */
+.navbar-container {
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* LOGO */
+.navbar-logo,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  color: #29245c;
+}
+
+.brand-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  color: #29245c;
+}
+
+.logo-icon,
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #5145b8, #8173e8);
+  color: white;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+
+  box-shadow: 0 5px 13px rgba(81, 69, 184, 0.2);
+}
+
+.logo-highlight,
+.brand-name span {
+  color: #7163d9;
+}
+
+/* LIENS DE NAVIGATION */
+.navbar-links,
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.navbar-links a,
+.nav-links a,
+.nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 13px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+
+  text-decoration: none;
+  color: #65647a;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* SURVOL DES LIENS */
+.navbar-links a:hover,
+.nav-links a:hover,
+.nav-link:hover {
+  color: #5143b7;
+  background: #f3f1ff;
+  transform: translateY(-1px);
+}
+
+/* PAGE ACTUELLEMENT SÉLECTIONNÉE */
+.navbar-links a.active,
+.nav-links a.active,
+.nav-link.active {
+  background: #f1efff;
+  color: #5143b7;
+  font-weight: 700;
+}
+
+/* SOULIGNEMENT AU SURVOL */
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  bottom: 5px;
+
+  width: 0;
+  height: 2px;
+
+  background: #6254c7;
+  border-radius: 5px;
+  transition: width 0.25s ease;
+}
+
+.navbar-links a:hover::after {
+  width: calc(100% - 26px);
+}
+
+/* ICÔNE CONFÉRENCES */
+.conference-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #6254c7;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BADGE DU NOMBRE DE CONFÉRENCES */
+.conference-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 7px;
+  background: #6254c7;
+  color: white;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* BOUTON MON ESPACE */
+.navbar-action button {
+  padding: 12px 19px;
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #5145b8, #7465dc);
+  color: white;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.navbar-action button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(98, 84, 199, 0.25);
+}
+
+.navbar-action span {
+  margin-left: 8px;
+}
+
+/* BOUTON MENU MOBILE */
+.menu-toggle {
+  display: none;
+  padding: 9px 11px;
+
+  border: none;
+  border-radius: 9px;
+  background: #f1efff;
+  color: #5143b7;
+
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  margin: 4px 0;
+
+  background: #5143b7;
+  border-radius: 3px;
+}
+
+/* RESPONSIVE - TABLETTES */
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 0 3%;
+  }
+
+  .navbar-links,
+  .nav-links {
+    gap: 3px;
+  }
+
+  .navbar-links a,
+  .nav-links a,
+  .nav-link {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+
+  .brand-name,
+  .navbar-logo {
+    font-size: 18px;
+  }
+}
+
+/* RESPONSIVE - MOBILES */
+@media (max-width: 800px) {
+  .navbar {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .navbar-container {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .navbar-action {
+    display: none;
+  }
+
+  .navbar-links,
+  .nav-links {
+    display: none;
+
+    position: absolute;
+    top: 70px;
+    left: -5%;
+
+    width: 110%;
+    padding: 14px 5%;
+    box-sizing: border-box;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    background: white;
+    border-top: 1px solid #eeedf5;
+    box-shadow: 0 9px 18px rgba(35, 30, 90, 0.08);
+  }
+
+  .navbar-links.open,
+  .nav-links.open {
+    display: flex;
+  }
+
+  .navbar-links a,
+  .nav-links a,
+  .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  .navbar-links a::after {
+    display: none;
+  }
 }

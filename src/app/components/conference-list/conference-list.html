@@ -1,69 +1,153 @@
 
-<section class="section-card conf-section" style="--accent: #0f766e; --accent-soft: #e0f7f5">
-  <div class="section-body">
+<section class="conference-section">
 
-    <div class="conf-header">
-      <div class="section-icon">📅</div>
-      <div>
-        <h2>Liste des conférences à venir</h2>
-        <p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
-      </div>
+  <!-- En-tête -->
+  <div class="section-header">
+    <div class="header-icon">📅</div>
+
+    <div>
+      <span class="section-label">ÉVÉNEMENTS</span>
+      <h2>Conférences à venir</h2>
+      <p>Découvrez les conférences et choisissez celle qui vous intéresse.</p>
     </div>
+  </div>
 
-    @let conferencesList = filteredConferences;
+  <!-- Barre de recherche -->
+  <div class="search-container">
+    <span class="search-icon">⌕</span>
 
     <input
-      class="search"
       type="text"
-      placeholder="Taper le titre de la conférence"
+      placeholder="Rechercher une conférence par son titre..."
       [(ngModel)]="searchText"
     />
+  </div>
 
-    @if (conferencesList.length === 0) {
-      <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
-    } @else {
+  @let conferencesList = filteredConferences;
 
-      <div class="grid">
+  <!-- Nombre de résultats -->
+  <div class="results-info">
+    <strong>{{ conferencesList.length }}</strong>
+    conférence(s) trouvée(s)
+  </div>
 
-        @for (conference of conferencesList; track conference.id) {
+  <!-- Liste des conférences -->
+  @if (conferencesList.length === 0) {
 
-          @let rest = conference.maxParticipants - conference.nbParticipants;
+    <div class="empty-state">
+      <div class="empty-icon">🔎</div>
+      <h3>Aucune conférence trouvée</h3>
+      <p>Essayez de modifier votre recherche.</p>
+    </div>
 
-          <article class="conf-card">
+  } @else {
 
-            <h3>{{ conference.title | uppercase }}</h3>
+    <div class="conference-grid">
 
-            <p><strong>Date :</strong> {{ conference.date | date:'dd/MM/yyyy' }}</p>
-            <p><strong>Lieu :</strong> {{ conference.place }}</p>
-            <p><strong>Places restantes :</strong> {{ rest }}</p>
+      @for (conference of conferencesList; track conference.id) {
 
-            <p class="details">{{ conference.description }}</p>
+        @let rest = conference.maxParticipants - conference.nbParticipants;
 
-            <p class="details">
-              Participants : {{ conference.nbParticipants }}
-              / {{ conference.maxParticipants }}
+        <article class="conference-card">
+
+          <!-- Titre et statut -->
+          <div class="card-top">
+            <span class="card-category">CONFÉRENCE</span>
+
+            @if (rest === 0) {
+              <span class="status full">Complet</span>
+            } @else {
+              <span class="status available">Disponible</span>
+            }
+          </div>
+
+          <h3>{{ conference.title | uppercase }}</h3>
+
+          <p class="description">
+            {{ conference.description }}
+          </p>
+
+          <!-- Informations -->
+          <div class="conference-info">
+
+            <div class="info-row">
+              <span class="info-icon">📆</span>
+
+              <div>
+                <span class="info-label">Date</span>
+                <strong>{{ conference.date | date:'dd/MM/yyyy' }}</strong>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon">📍</span>
+
+              <div>
+                <span class="info-label">Lieu</span>
+                <strong>{{ conference.place }}</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Places disponibles -->
+          <div class="capacity-section">
+
+            <div class="capacity-header">
+              <span>Participants</span>
+
+              <strong>
+                {{ conference.nbParticipants }} / {{ conference.maxParticipants }}
+              </strong>
+            </div>
+
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                [style.width.%]="(conference.nbParticipants / conference.maxParticipants) * 100"
+              ></div>
+            </div>
+
+            <p class="remaining">
+              @if (rest === 0) {
+                Aucune place restante
+              } @else {
+                {{ rest }} place(s) restante(s)
+              }
             </p>
 
-            <button
-              class="btn"
-              (click)="showDetails(conference)"
-            >
-              Voir détails
-            </button>
+          </div>
 
-          </article>
-        }
-      </div>
-    }
+          <!-- Bouton détails -->
+          <button
+            class="details-btn"
+            (click)="showDetails(conference)"
+          >
+            Voir les détails
+            <span>→</span>
+          </button>
 
-    <!-- Communication Parent vers Fils avec Input -->
-    <!-- Communication Fils vers Parent avec Output -->
-    @if (selectedConference) {
+        </article>
+      }
+
+    </div>
+  }
+
+  <!-- Communication Parent / Child -->
+  @if (selectedConference) {
+
+    <div class="selected-details">
+
+      <div class="details-separator"></div>
+
       <app-conference-details
         [conference]="selectedConference"
+        [(nbParticipants)]="selectedConference.nbParticipants"
         (inscription)="register($event)"
       />
-    }
 
-  </div>
+    </div>
+
+  }
+
 </section>

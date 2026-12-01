@@ -1,0 +1,44 @@
+.error-container {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.error-container h1 {
+  font-size: 100px;
+  font-weight: 800;
+  color: #6254c7;
+  margin: 0;
+}
+
+.error-container h2 {
+  font-size: 26px;
+  color: #29245c;
+  margin: 10px 0;
+}
+
+.error-container p {
+  color: #77758b;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 13px 24px;
+  background: linear-gradient(135deg, #5145b8, #7465dc);
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.home-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(98, 84, 199, 0.25);
+}

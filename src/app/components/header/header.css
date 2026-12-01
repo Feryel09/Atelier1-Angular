@@ -1,45 +1,120 @@
-
 .hero {
-  background: linear-gradient(120deg, #172554, #3730a3, #5145b5);
-  color: white;
-  padding: 65px 25px;
+  /* Rectangle moins large */
+  width: 88%;
+  max-width: 1250px;
+
+  /* Hauteur réduite */
+  min-height: 300px;
+
+  margin: 25px auto 40px;
+  padding: 45px 25px;
+
+  box-sizing: border-box;
+  border-radius: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   text-align: center;
+
+  background: linear-gradient(
+    120deg,
+    #172554,
+    #3730a3,
+    #6254c7
+  );
+
+  color: white;
+
+  box-shadow: 0 12px 30px rgba(55, 48, 163, 0.18);
 }
 
 .hero-content {
-  max-width: 800px;
+  max-width: 750px;
   margin: auto;
 }
 
+/* Petit titre supérieur */
 .hero-label {
+  display: inline-block;
+
+  padding: 8px 16px;
+  margin-bottom: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+
   font-size: 12px;
-  letter-spacing: 3px;
-  color: #c7d2fe;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-size: 48px;
-  margin: 15px 0;
+  letter-spacing: 2px;
   font-weight: 700;
+
+  color: #e0e7ff;
 }
 
+/* Titre principal */
+.hero h1 {
+  font-size: clamp(42px, 5vw, 60px);
+  font-weight: 800;
+
+  color: #ffffff;
+
+  margin: 8px 0 12px;
+
+  letter-spacing: -1.5px;
+}
+
+/* Description */
 .hero p {
   font-size: 17px;
+  line-height: 1.7;
+
   color: #e0e7ff;
-  margin-bottom: 30px;
+
+  margin: 0 0 25px;
 }
 
+/* Bouton */
 .hero-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
   background: white;
   color: #3730a3;
-  padding: 13px 25px;
-  border-radius: 8px;
+
+  padding: 13px 24px;
+
+  border-radius: 9px;
   text-decoration: none;
-  font-weight: bold;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
 }
 
 .hero-button:hover {
   background: #e0e7ff;
+  transform: translateY(-3px);
+
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    width: 92%;
+    min-height: 270px;
+    padding: 35px 18px;
+    margin: 20px auto 30px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
 }
