@@ -1,27 +1,22 @@
 
 import { Component } from '@angular/core';
-import { DatePipe, UpperCasePipe } from '@angular/common';
+import { DatePipe, UpperCasePipe, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-interface Conference {
-  id: number;
-  title: string;
-  description: string;
-  date: Date;
-  place: string;
-  maxParticipants: number;
-  nbParticipants: number;
-}
+import { Conference } from '../../Model/conference';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [DatePipe, UpperCasePipe, FormsModule],
+  imports: [DatePipe, UpperCasePipe, FormsModule, NgClass, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css'
 })
 export class ConferenceList {
 
   searchText: string = '';
+
+  // Conférence sélectionnée pour afficher les détails
+  selectedConference: Conference | null = null;
 
   conferences: Conference[] = [
     {
@@ -53,20 +48,28 @@ export class ConferenceList {
     }
   ];
 
+  // Recherche des conférences à venir
   get filteredConferences(): Conference[] {
+    const today = new Date();
+
     return this.conferences.filter(conference =>
-      conference.title.toLowerCase().includes(this.searchText.toLowerCase())
-      && conference.date >= new Date()
+      conference.title.toLowerCase().includes(this.searchText.toLowerCase()) &&
+      conference.date > today
     );
   }
 
-  remainingSeats(conference: Conference): number {
-    return conference.maxParticipants - conference.nbParticipants;
+  // Sélectionner une conférence
+  showDetails(conference: Conference): void {
+    this.selectedConference = conference;
   }
 
+  // Inscription à une conférence (événement reçu du fils)
   register(conference: Conference): void {
-    if (this.remainingSeats(conference) > 0) {
+    if (conference.nbParticipants < conference.maxParticipants) {
       conference.nbParticipants++;
+      alert('Inscription réussie !');
+    } else {
+      alert('Désolé, cette conférence est complète.');
     }
   }
 

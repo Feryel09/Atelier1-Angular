@@ -1,0 +1,25 @@
+<div class="conf-card">
+
+  <h2>Bonjour !</h2>
+
+  <h3>{{ conference().title | uppercase }}</h3>
+
+  <p><strong>Description :</strong> {{ conference().description }}</p>
+
+  <p><strong>Date :</strong> {{ conference().date | date:'dd/MM/yyyy' }}</p>
+
+  <p><strong>Lieu :</strong> {{ conference().place }}</p>
+
+  <p>
+    <strong>Participants :</strong>
+    {{ conference().nbParticipants }} / {{ conference().maxParticipants }}
+  </p>
+
+  <button
+    [disabled]="conference().nbParticipants >= conference().maxParticipants"
+    (click)="register()"
+  >
+    {{ conference().nbParticipants >= conference().maxParticipants ? 'Complet' : "S'inscrire" }}
+  </button>
+
+</div>

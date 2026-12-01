@@ -1,0 +1,69 @@
+
+<section class="section-card conf-section" style="--accent: #0f766e; --accent-soft: #e0f7f5">
+  <div class="section-body">
+
+    <div class="conf-header">
+      <div class="section-icon">📅</div>
+      <div>
+        <h2>Liste des conférences à venir</h2>
+        <p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
+      </div>
+    </div>
+
+    @let conferencesList = filteredConferences;
+
+    <input
+      class="search"
+      type="text"
+      placeholder="Taper le titre de la conférence"
+      [(ngModel)]="searchText"
+    />
+
+    @if (conferencesList.length === 0) {
+      <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
+    } @else {
+
+      <div class="grid">
+
+        @for (conference of conferencesList; track conference.id) {
+
+          @let rest = conference.maxParticipants - conference.nbParticipants;
+
+          <article class="conf-card">
+
+            <h3>{{ conference.title | uppercase }}</h3>
+
+            <p><strong>Date :</strong> {{ conference.date | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Lieu :</strong> {{ conference.place }}</p>
+            <p><strong>Places restantes :</strong> {{ rest }}</p>
+
+            <p class="details">{{ conference.description }}</p>
+
+            <p class="details">
+              Participants : {{ conference.nbParticipants }}
+              / {{ conference.maxParticipants }}
+            </p>
+
+            <button
+              class="btn"
+              (click)="showDetails(conference)"
+            >
+              Voir détails
+            </button>
+
+          </article>
+        }
+      </div>
+    }
+
+    <!-- Communication Parent vers Fils avec Input -->
+    <!-- Communication Fils vers Parent avec Output -->
+    @if (selectedConference) {
+      <app-conference-details
+        [conference]="selectedConference"
+        (inscription)="register($event)"
+      />
+    }
+
+  </div>
+</section>
